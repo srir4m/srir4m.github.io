@@ -1,4 +1,4 @@
-# Publishes the site to GitHub Pages (the site's host, PRD §7.1) on every push to main.
+# Publishes to GitHub Pages on every push to main. Since Nov 2026 that is only the redirect to the new site.
 # The repo is the owner's user site (srir4m.github.io), so it is served from the root.
 # One-time setup: Settings → Pages → Source: GitHub Actions.
 name: Deploy to GitHub Pages
@@ -22,15 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      # The site moved to https://srirampankanti.vercel.app/ (Nov 2026). Pages now publishes only redirect/:
+      # index.html and 404.html both forward there, so the home page and every old link land on the new site.
+      # The app's source stays in this repo; to publish it again, restore the setup-node, `npm ci`,
+      # `npm run build` steps and set the path back to dist.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: redirect
   deploy:
     needs: build
     runs-on: ubuntu-latest
